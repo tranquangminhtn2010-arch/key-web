@@ -38,5 +38,5 @@ module.exports = async (req, res) => {
       await db('DELETE', `?id=eq.${id}`); return res.json({ ok: true });
     }
     res.status(405).json({ error: 'method' });
-  } catch (e) { res.status(500).json({ error: 'Lỗi máy chủ' }); }
+} catch (e) { console.error(e); res.status(500).json({ error: e.message || 'Lỗi máy chủ' }); };
 };
