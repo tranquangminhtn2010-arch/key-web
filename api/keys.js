@@ -2,10 +2,12 @@
 const crypto = require('crypto');
 const { db } = require('../lib/db');
 const { isAdmin } = require('../lib/auth');
+const { isMaintenance } = require('./login');
 const DAY = 864e5, ID = /^[0-9a-f-]{36}$/, CH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const gen = () => { const b = crypto.randomBytes(12); let s = ''; for (let i = 0; i < 12; i++) s += (i && i % 4 === 0 ? '-' : '') + CH[b[i] % 32]; return s; };
 module.exports = async (req, res) => {
   if (!isAdmin(req)) return res.status(401).json({ error: 'Chưa đăng nhập' });
+  if (await isMaintenance()) return res.status(503).json({ error: 'Web đang bảo trì' });
   try {
     const b = req.body || {};
     if (req.method === 'GET') return res.json(await db('GET', '?select=*&order=created_at.desc&limit=500'));
