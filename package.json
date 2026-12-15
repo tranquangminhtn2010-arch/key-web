@@ -1,1 +1,26 @@
-{ "name": "key-web", "version": "1.0.0", "private": true, "engines": { "node": ">=18" } }
+{
+  "name": "key-web",
+  "version": "2.0.0",
+  "description": "Neon Purple License Key Management System & User Portal",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tranquangminhtn2010-arch/key-web.git"
+  },
+  "homepage": "https://github.com/tranquangminhtn2010-arch/key-web#readme",
+  "bugs": {
+    "url": "https://github.com/tranquangminhtn2010-arch/key-web/issues"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "express-rate-limit": "^7.4.1",
+    "jsonwebtoken": "^9.0.2"
+  }
+}
