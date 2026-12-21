@@ -128,7 +128,7 @@ $('#make').onclick=async()=>{try{const r=await api('/api/keys','POST',{days:$('#
 /* thống kê */
 const addD=(s,n)=>{const d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
 const lb=s=>s.slice(8)+'/'+s.slice(5,7),val=s=>s in M?(MT?M[s]:null):(A[s]||0);
-async function loadStats(){try{const j=await api('/api/stats');A=j.auto;M=j.manual;TODAY=j.today;D=[];for(let i=91;i>=0;i--)D.push(addD(TODAY,-i));
+async function loadStats(){try{const j=await api('/api/stats','GET',null,MT?{'x-mt-token':MT}:undefined);A=j.auto;M=j.manual||{};(j.manualDays||[]).forEach(d=>{if(!(d in M))M[d]=null});TODAY=j.today;D=[];for(let i=91;i>=0;i--)D.push(addD(TODAY,-i));
   if(first){first=false;const o=D.map(s=>`<option value="${s}">${lb(s)}</option>`).join('');$('#r1').innerHTML=o;$('#r2').innerHTML=o;$('#r1').value=addD(TODAY,-6);$('#r2').value=TODAY}
   const L=D.slice(-30),mx=Math.max(1,...L.map(s=>val(s)||0));
   $('#bars').innerHTML=L.map(s=>{const manual=s in M,v=val(s);return '<div class="bar'+(manual?' m':'')+'"><em>'+(manual&&!MT?'Đã thay đổi':(v??''))+'</em><i style="height:'+(manual&&!MT?5:Math.max(3,(v||0)/mx*110))+'px"></i>'+s.slice(8)+'</div>'}).join('');calc()}catch(e){toast(e.message,1)}}
