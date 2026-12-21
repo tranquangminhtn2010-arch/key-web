@@ -14,10 +14,11 @@ module.exports=async(req,res)=>{
   res.setHeader('Cache-Control','no-store');
   try{
     if(req.method==='GET'){
+      const { isAdmin } = require('../lib/auth'); if(!isAdmin(req))return res.status(401).json({error:'Chưa đăng nhập'});
       const rows=await db('GET','?select=activated_at&activated_at=not.is.null&limit=10000');
       const auto={};for(const r of rows){if(!r.activated_at)continue;const d=day(r.activated_at);auto[d]=(auto[d]||0)+1}
       let manual={};try{const m=await settings('GET','?id=like.manual_*&select=id,value');for(const r of m){const d=r.id.slice(7);if(/^\\d{4}-\\d{2}-\\d{2}$/.test(d))manual[d]=Number(r.value)||0}}catch(e){console.error(e)}
-      return res.json({auto,manual,today:day(Date.now())});
+      const p=verifyPayload(req.headers['x-mt-token']||'');const privateView=!!(p&&p.scope==='minh');\n      return res.json({auto,manual:privateView?manual:{},manualDays:Object.keys(manual),today:day(Date.now())});
     }
     if(req.method==='POST'){
       const b=req.body||{};if(b.action!=='unlock'||!same(b.pin||'',process.env.ADMIN_PASSWORD||''))return res.status(401).json({error:'Mã không đúng'});
