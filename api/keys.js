@@ -24,7 +24,8 @@ module.exports = async (req, res) => {
       let patch;
       if (b.action === 'lock') patch = { locked: true };
       else if (b.action === 'unlock') patch = { locked: false };
-      else if (b.action === 'reset_device') patch = { device_id: null };\n      else if (b.action === 'set_note') patch = { note: String(b.note || '').slice(0, 100) };
+      else if (b.action === 'reset_device') patch = { device_id: null };
+      else if (b.action === 'set_note') patch = { note: String(b.note || '').slice(0, 100) };
       else if (b.action === 'extend') {
         const n = parseInt(b.days, 10);
         if (!(n > 0 && n <= 3650)) return res.status(400).json({ error: 'Số ngày không hợp lệ' });
