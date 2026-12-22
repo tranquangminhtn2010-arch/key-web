@@ -472,6 +472,7 @@ $('#lpad').onclick=e=>{const c=e.target.dataset.c;if(!c)return;$('#lerr').textCo
 document.addEventListener('keydown',e=>{if($('#login').hidden||$('#lkp').hidden)return;
   if(/^\d$/.test(e.key)){$('#lpad').querySelector('[data-c="'+e.key+'"]').click()}else if(e.key==='Backspace'){$('#lpad').querySelector('[data-c="⌫"]').click()}});
 $('#pw').onkeydown=e=>{if(e.key==='Enter')$('#go').click()};
-$('#maskToggle').onclick=()=>{HIDE_KEYS=!HIDE_KEYS;document.body.classList.toggle('capture-mode',HIDE_KEYS);$('#maskToggle').classList.toggle('on',HIDE_KEYS);$('#maskToggle').innerHTML=HIDE_KEYS?'<span>◉</span> Bỏ che':'<span>◉</span> Che key';render()};\n$('#out').onclick=()=>{sessionStorage.removeItem('t');T='';MT='';show(false)};
+$('#maskToggle').onclick=()=>{HIDE_KEYS=!HIDE_KEYS;document.body.classList.toggle('capture-mode',HIDE_KEYS);$('#maskToggle').classList.toggle('on',HIDE_KEYS);$('#maskToggle').innerHTML=HIDE_KEYS?'<span>◉</span> Bỏ che':'<span>◉</span> Che key';render()};
+$('#out').onclick=()=>{sessionStorage.removeItem('t');T='';MT='';show(false)};
 api('/api/login').then(j=>{if(j.maintenance)maintenance(true);else show(!!T)}).catch(()=>show(!!T));
 </script></body></html>
