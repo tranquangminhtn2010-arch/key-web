@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Quản lý key</title>
+<title>VT DLS | License Control</title><meta name="theme-color" content="#0a0918"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/favicon.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap">
 <style>
 :root{--bg:#07040f;--pn:#110a22;--ln:#2b1a52;--p:#b14dff;--p2:#7a2cff;--tx:#e9defc;--mu:#8f7bb8;--ok:#3dffb0;--bad:#ff4d8d;color-scheme:dark}
@@ -251,21 +251,115 @@ button:active{transform:translate3d(0,1px,0) scale(.985);opacity:.88}
  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 
+
+/* VT DLS visual identity and compact, screenshot-friendly dashboard */
+:root{--bg:#090817;--pn:#121127;--ln:rgba(166,145,255,.2);--p:#b79aff;--p2:#7957ff;--tx:#f7f4ff;--mu:#a6a0c2;--ok:#62e6c2}
+body{background:radial-gradient(850px 480px at 85% -12%,rgba(125,80,255,.25),transparent 65%),radial-gradient(520px 360px at 0 40%,rgba(70,196,220,.08),transparent 70%),linear-gradient(145deg,#080714,#111027 58%,#090916);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.15px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-mark{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#a77bff,#6339ed 65%,#3ac6d5);color:white;font-size:18px;font-weight:900;letter-spacing:-1.5px;box-shadow:0 7px 25px #8058ff55,inset 0 1px #ffffff66;border:1px solid #ffffff35}
+.brand-copy{display:flex;flex-direction:column;line-height:1.05;gap:5px}
+.brand-copy b,.login-brand>b{font-size:22px;letter-spacing:1.4px;font-weight:900}
+.brand-copy b i,.login-brand>b i{font-style:normal;color:#b99aff}
+.brand-copy small,.login-brand small{font-size:9px;letter-spacing:2.1px;color:#9991bd;font-weight:700}
+.live-pill{display:flex;align-items:center;gap:7px;font-size:9px;letter-spacing:1px;color:#a9a2c9;border:1px solid #8d80ba33;background:#ffffff06;border-radius:99px;padding:8px 11px}
+.live-pill i{width:6px;height:6px;border-radius:50%;background:#55e8b5;box-shadow:0 0 10px #55e8b5;display:inline-block}
+.login-brand{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:15px}
+.login-brand .brand-mark{width:60px;height:60px;font-size:24px;border-radius:19px;margin-bottom:5px}
+.login-brand>b{font-size:25px}
+h1{display:none}
+.tabs{padding:5px;background:#ffffff08;border:1px solid #a795ff20;border-radius:14px;width:max-content;max-width:100%}
+.tabs button{border:0;background:transparent;min-width:132px}
+.tabs button.on{background:linear-gradient(110deg,#7653f5,#a477ff);box-shadow:0 5px 18px #7957ff44}
+.card{background:linear-gradient(145deg,rgba(25,23,49,.94),rgba(14,14,31,.97));border:1px solid rgba(174,157,255,.15);box-shadow:0 15px 42px #0003,inset 0 1px #ffffff08}
+.sum{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sum div{position:relative;overflow:hidden;background:linear-gradient(145deg,#1b1935,#111126);border:1px solid #a795ff22;border-radius:14px;padding:14px 15px}
+.sum div:after{content:"";position:absolute;width:90px;height:90px;right:-42px;top:-48px;border-radius:50%;background:#9874ff16;filter:blur(4px)}
+.sum b{font-size:clamp(21px,2.6vw,28px);color:#c5b2ff}
+.sum span{font-size:11px;color:#a9a2c8}
+.sum .active-total{background:linear-gradient(145deg,#211c45,#14132c);border-color:#9c80ff55;box-shadow:inset 0 0 24px #926aff0c,0 0 22px #815bff12}
+.sum .active-total b{color:#75e8d0;text-shadow:0 0 14px #75e8d033}
+#live-caption{display:block;font-size:8px;letter-spacing:1.1px;color:#6dcdb8;margin-top:5px}
+.mask-toggle{white-space:nowrap;background:#282044;border-color:#9674ff66}
+.mask-toggle.on{background:linear-gradient(110deg,#7653f5,#a477ff);color:white}
+#keys>.tools{gap:8px}
+#q{flex:1 1 220px!important}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 4px;border-bottom:1px solid #a99bd51a;align-items:center}
+.no{display:none}
+.key{grid-column:1;grid-row:1;font-size:12px;letter-spacing:.15px;line-height:1.35;overflow-wrap:anywhere;padding:2px 4px}
+.sub{grid-column:1/-1;grid-row:2;display:flex;align-items:center;gap:6px 10px;min-width:0}
+.note{min-width:90px;flex:1;font-size:11px;min-height:0}
+.chip{font-size:10px;padding:2px 8px}
+.dt{font-size:10px}
+.acts{grid-column:2;grid-row:1;display:flex;gap:4px;justify-content:flex-end;flex-wrap:nowrap}
+.acts button{font-size:10px;min-height:28px;padding:3px 7px;border-radius:8px}
+#list{padding:10px 15px}
+#stats .mt{font-size:10px;letter-spacing:.5px}
+.active-edit{grid-template-columns:100px 1fr;border-bottom:1px solid #a795ff22;padding-bottom:10px}
+.active-edit label{font-size:12px;color:#bcb1e4}
+@media(max-width:700px){
+ body{padding:12px 12px calc(22px + env(safe-area-inset-bottom))}
+ header{margin:2px 2px 16px;gap:8px}
+ .brand-mark{width:39px;height:39px;border-radius:13px;font-size:17px}
+ .brand-copy b{font-size:20px}
+ .live-pill{font-size:8px;padding:7px 8px}
+ #vm{display:none}
+ .tabs{width:100%;display:flex}
+ .tabs button{min-width:0;flex:1;padding:8px 10px;min-height:40px;font-size:12px}
+ .card{padding:13px;border-radius:15px;margin-bottom:12px}
+ .sum{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .sum div{padding:10px 7px;border-radius:11px}
+ .sum b{font-size:clamp(16px,4.8vw,21px);line-height:1.2}
+ .sum span{font-size:9px;line-height:1.25}
+ #live-caption{font-size:6px;letter-spacing:.3px}
+ #keys>.tools{display:flex;gap:7px}
+ #maskToggle{order:0;flex:0 0 auto;min-height:36px;padding:6px 9px;font-size:11px}
+ #q{order:1;flex:1 1 calc(100% - 105px)!important;min-width:100px;min-height:38px}
+ #tf{order:2;flex:1 1 100%;min-height:38px}
+ #keys>.tools button[data-f]{order:3;flex:1 1 28%;min-height:35px;padding:5px 4px;font-size:10px}
+ #createCard{padding:11px}
+ #createCard .tools{gap:6px}
+ #days,#count{width:60px!important;flex:0 0 60px}
+ #note{flex:1 1 100%;min-height:37px}
+ #make{flex:1 1 100%;min-height:40px}
+ #list{padding:8px 10px}
+ .row{grid-template-columns:minmax(0,1fr);gap:3px;padding:8px 1px}
+ .key{font-size:11px;line-height:1.3;padding:1px 2px}
+ .sub{grid-row:2;grid-column:1;gap:5px 7px;flex-wrap:wrap}
+ .note{font-size:10px;flex:1 1 100%;min-height:0}
+ .chip{font-size:9px;padding:2px 7px}
+ .dt{font-size:9px}
+ .acts{grid-row:3;grid-column:1;display:flex;justify-content:flex-start;flex-wrap:wrap;gap:4px;margin-top:2px}
+ .acts button{min-height:27px;font-size:9px;padding:3px 7px}
+ .bars{height:145px}
+ .bar{flex-basis:19px}
+ .range button{font-size:10px}
+ .lk{margin:7vh auto 0}
+}
+body.capture-mode #createCard,body.capture-mode .acts,body.capture-mode #out,body.capture-mode #vm{display:none!important}
+body.capture-mode .row{padding-top:6px;padding-bottom:6px}
+body.capture-mode .key{font-size:12px}
+body.capture-mode .mask-toggle{box-shadow:0 0 18px #9874ff44}
+@media(prefers-reduced-motion:no-preference){
+ .brand-mark{transition:transform .22s ease,box-shadow .22s ease}
+ .brand-mark:hover{transform:translateY(-2px) rotate(-3deg);box-shadow:0 10px 30px #8058ff77}
+ .card,.sum div{animation:vt-rise .28s ease-out both}
+ @keyframes vt-rise{from{opacity:.8;transform:translate3d(0,5px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+}
 </style></head><body class="pc"><main>
-<header id="hd"><h1>&gt; key<i>_</i>manager</h1><div class="sp"></div><button id="vm">Đang xem: máy tính</button><button id="out" hidden>Thoát</button></header>
-<div id="login" class="card lk" hidden><div class="lt"><b>&gt; key<i>_</i>manager</b><br><span class="dt" id="lsub">Nhập mật mã</span></div>
+<header id="hd"><div class="brand"><span class="brand-mark">VT</span><span class="brand-copy"><b>VT <i>DLS</i></b><small>LICENSE CONTROL</small></span></div><div class="sp"></div><span class="live-pill"><i></i> SYSTEM ONLINE</span><button id="vm">Chế độ xem</button><button id="out" hidden>Thoát</button></header>
+<div id="login" class="card lk" hidden><div class="login-brand"><span class="brand-mark">VT</span><b>VT <i>DLS</i></b><small>LICENSE CONTROL</small><span class="dt" id="lsub">Nhập mật mã</span></div>
 <div id="lpw" hidden><div class="tools" style="margin:12px 0 0"><input id="pw" type="password" placeholder="Mật khẩu hết bảo trì" autocomplete="current-password" style="flex:1"><button class="p" id="go">Mở lại web</button></div></div>
 <div id="lkp"><div class="dots" id="ldots"><i></i><i></i><i></i><i></i></div><div class="msg" id="lerr"></div><div class="pad" id="lpad"></div></div></div>
 <div id="app" hidden>
 <div class="tabs"><button data-t="keys" class="on">Danh sách key</button><button data-t="stats">Thống kê</button></div>
 <section id="keys">
-<div class="card"><div class="tools" style="margin:0">
+<div class="card" id="createCard"><div class="tools" style="margin:0">
 <input id="days" type="number" min="1" value="30" style="width:80px" aria-label="Số ngày"><span class="mu">ngày</span>
 <input id="count" type="number" min="1" max="50" value="1" style="width:64px" aria-label="Số key"><span class="mu">key</span>
 
 <input id="note" placeholder="Tên ghi chú" style="flex:1;min-width:120px"><button class="p" id="make">Tạo key</button></div></div>
-<div class="sum"><div><b id="s_all">0</b><span>tổng key</span></div><div><b id="s_a">0</b><span>đã kích hoạt</span></div><div><b id="s_n">0</b><span>chưa kích hoạt</span></div></div>
-<div class="tools"><input id="q" placeholder="Tìm key hoặc ghi chú..." style="flex:1;min-width:120px">
+<div class="sum"><div><b id="s_all">0</b><span>Tổng key</span></div><div><b id="s_a">0</b><span>Đã kích hoạt</span></div><div><b id="s_n">0</b><span>Chưa kích hoạt</span></div><div class="active-total"><b id="s_live">0</b><span>Key đang chạy</span><small id="live-caption">REAL-TIME STATUS</small></div></div>
+<div class="tools"><button id="maskToggle" class="mask-toggle" type="button"><span>◉</span> Che key</button><input id="q" placeholder="Tìm key hoặc ghi chú..." style="flex:1;min-width:120px">
 <button data-f="all" class="on">Tất cả</button><button data-f="a">Đã kích hoạt</button><button data-f="n">Chưa kích hoạt</button>
 <select id="tf" aria-label="Lọc hạng"><option value="all">Mọi hạng</option><option value="3">VIP</option><option value="2">Vàng</option><option value="1">Bạc</option><option value="0">Thường</option></select></div>
 <div class="card" id="list"></div></section>
@@ -276,16 +370,16 @@ button:active{transform:translate3d(0,1px,0) scale(.985);opacity:.88}
 <div class="range" style="margin-top:8px"><button data-q="today">Hôm nay</button><button data-q="7">7 ngày qua</button><button data-q="wk">Tuần này</button><button data-q="lw">Tuần trước</button><button data-q="mo">Tháng này</button><button data-q="lm">Tháng trước</button></div>
 <div class="res" id="res"></div></div></section>
 </div></main>
-<div class="ov" id="lock"><div class="box" id="lbox"><div style="text-align:center"><b>Minh Tran</b><br><span class="dt">Nhập mã để chỉnh số liệu</span></div>
+<div class="ov" id="lock"><div class="box" id="lbox"><div style="text-align:center"><b>Minh Trần</b><br><span class="dt">Khu vực quản trị riêng · Nhập mã xác thực</span></div>
 <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div><div class="msg" id="lmsg"></div><div class="pad" id="pad"></div><button style="width:100%;margin-top:12px" id="lx">Đóng</button></div></div>
-<div class="ov" id="edit"><div class="box w"><b>Chỉnh số key theo ngày</b><div class="dt">Để trống = dùng số tự đếm (hiện mờ trong ô).</div><div class="ed" id="edl"></div>
+<div class="ov" id="edit"><div class="box w"><b>Minh Trần · Chỉnh số liệu</b><div class="dt">Có thể ghi đè tổng key đang chạy và số liệu theo ngày.</div><div class="ed active-edit"><label for="activeEdit">Key chạy</label><input id="activeEdit" type="number" min="0" max="100000" placeholder="Tự động"></div><div class="ed" id="edl"></div>
 <div class="tools" style="margin:0"><button class="p" id="esave" style="flex:1">Lưu thay đổi</button><button id="ecancel">Hủy</button></div></div></div>
 <div id="toast"></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const p2=n=>String(n).padStart(2,'0'),TIERS=['Thường','Bạc','Vàng','VIP'];
-let T=sessionStorage.getItem('t')||'',KS=[],FS='all',MT='',A={},M={},TODAY='',D=[],first=true;
+let T=sessionStorage.getItem('t')||'',KS=[],FS='all',MT='',A={},M={},TODAY='',D=[],first=true,HIDE_KEYS=false,MANUAL_ACTIVE=null;
 function toast(t,bad){const e=$('#toast');e.textContent=t;e.className='show'+(bad?' err':'');clearTimeout(toast.t);toast.t=setTimeout(()=>e.className='',1800)}
 async function api(path,method,body,extra){
   const r=await fetch(path,{method:method||'GET',headers:{'Content-Type':'application/json',Authorization:'Bearer '+T,...(extra||{})},body:body?JSON.stringify(body):undefined});
@@ -317,12 +411,12 @@ function editNote(k,span){if(span.querySelector('input'))return;const i=el('inpu
 
 function render(){
   const q=$('#q').value.toLowerCase(),tf=$('#tf').value,tb=$('#list');tb.textContent='';
-  const na=KS.filter(k=>k.activated_at).length;$('#s_all').textContent=KS.length;$('#s_a').textContent=na;$('#s_n').textContent=KS.length-na;
+  const na=KS.filter(k=>k.activated_at).length,live=KS.filter(k=>k.device_id&&!k.locked&&(!k.expires_at||new Date(k.expires_at).getTime()>Date.now())).length;$('#s_all').textContent=KS.length;$('#s_a').textContent=na;$('#s_n').textContent=KS.length-na;$('#s_live').textContent=MANUAL_ACTIVE===null?live:MANUAL_ACTIVE;$('#live-caption').textContent=MANUAL_ACTIVE===null?'REAL-TIME STATUS':'MANUAL DISPLAY';
   KS.forEach((k,i)=>{
     if(FS==='a'&&!k.activated_at)return;if(FS==='n'&&k.activated_at)return;if(tf!=='all'&&(k.tier||0)!==+tf)return;
     if(q&&!k.code.toLowerCase().includes(q)&&!(k.note||'').toLowerCase().includes(q))return;
     const r=el('div','row');r.append(el('span','no',KS.length-i));
-    const cd=el('span','key',k.code);cd.title='Bấm để chép';cd.onclick=()=>copy(k.code);r.append(cd);
+    const shown=HIDE_KEYS?'••••••••••••':k.code;const cd=el('span','key',shown);cd.title=HIDE_KEYS?'Key đang được che':'Bấm để chép';cd.onclick=()=>HIDE_KEYS?toast('Key đang được che'):copy(k.code);r.append(cd);
     const s=el('div','sub'),nt=el('span','note',k.note||'+ ghi chú');nt.onclick=()=>editNote(k,nt);
     
     const [sx,cl]=st(k),acts=el('div','acts');
@@ -332,14 +426,14 @@ function render(){
       btn('Xóa',async()=>{if(!confirm('Xóa key '+k.code+'?'))return;try{await api('/api/keys?id='+k.id,'DELETE');toast('Đã xóa');load()}catch(e){toast(e.message,1)}},'d'));
     s.append(nt,el('span','chip '+cl,sx),el('span','dt',k.expires_at?'đến '+new Date(k.expires_at).toLocaleDateString('vi-VN'):k.days+' ngày'),acts);r.append(s);tb.append(r)});
   if(!tb.children.length)tb.append(el('div','mu','Không có key khớp bộ lọc.'))}
-async function load(){try{KS=await api('/api/keys');render()}catch(e){toast(e.message,1)}}
+async function load(){try{KS=await api('/api/keys');render();loadStats()}catch(e){toast(e.message,1)}}
 $$('[data-f]').forEach(b=>b.onclick=()=>{FS=b.dataset.f;$$('[data-f]').forEach(x=>x.classList.toggle('on',x===b));render()});
 $('#q').oninput=render;$('#tf').onchange=render;
 $('#make').onclick=async()=>{try{const r=await api('/api/keys','POST',{days:$('#days').value,count:$('#count').value,note:$('#note').value});toast('Đã tạo '+r.length+' key');load()}catch(e){toast(e.message,1)}};
 /* thống kê */
 const addD=(s,n)=>{const d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
 const lb=s=>s.slice(8)+'/'+s.slice(5,7),val=s=>s in M?(MT?M[s]:null):(A[s]||0);
-async function loadStats(){try{const j=await api('/api/stats','GET',null,MT?{'x-mt-token':MT}:undefined);A=j.auto;M=j.manual||{};(j.manualDays||[]).forEach(d=>{if(!(d in M))M[d]=null});TODAY=j.today;D=[];for(let i=91;i>=0;i--)D.push(addD(TODAY,-i));
+async function loadStats(){try{const j=await api('/api/stats','GET',null,MT?{'x-mt-token':MT}:undefined);A=j.auto;M=j.manual||{};MANUAL_ACTIVE=j.manualActive===undefined?null:j.manualActive;(j.manualDays||[]).forEach(d=>{if(!(d in M))M[d]=null});TODAY=j.today;render();D=[];for(let i=91;i>=0;i--)D.push(addD(TODAY,-i));
   if(first){first=false;const o=D.map(s=>`<option value="${s}">${lb(s)}</option>`).join('');$('#r1').innerHTML=o;$('#r2').innerHTML=o;$('#r1').value=addD(TODAY,-6);$('#r2').value=TODAY}
   const L=D.slice(-30),mx=Math.max(1,...L.map(s=>val(s)||0));
   $('#bars').innerHTML=L.map(s=>{const manual=s in M,v=val(s);return '<div class="bar'+(manual?' m':'')+'"><em>'+(manual&&!MT?'Đã thay đổi':(v??''))+'</em><i style="height:'+(manual&&!MT?5:Math.max(3,(v||0)/mx*110))+'px"></i>'+s.slice(8)+'</div>'}).join('');calc()}catch(e){toast(e.message,1)}}
@@ -358,11 +452,12 @@ $('#pad').onclick=async e=>{const c=e.target.dataset.c;if(!c)return;
   if(c==='⌫'){buf=buf.slice(0,-1);return dots()}if(buf.length>=4)return;buf+=c;dots();if(buf.length<4)return;
   try{const j=await api('/api/stats','POST',{action:'unlock',pin:buf});MT=j.token;buf='';dots();$('#lock').classList.remove('show');openEdit()}
   catch(er){$('#lmsg').textContent=er.message;const bx=$('#lbox');bx.classList.remove('shake');void bx.offsetWidth;bx.classList.add('shake');buf='';dots()}};
-function openEdit(){const l=$('#edl');l.textContent='';D.slice(-31).reverse().forEach(s=>{const lab=el('label','',lb(s)),i=el('input');lab.htmlFor=i.id='e'+s;i.type='number';i.min=0;i.dataset.d=s;i.value=s in M?M[s]:'';i.placeholder=A[s]||0;l.append(lab,i)});$('#edit').classList.add('show')}
+function openEdit(){const ae=$('#activeEdit');ae.value=MANUAL_ACTIVE===null?'':MANUAL_ACTIVE;const l=$('#edl');l.textContent='';D.slice(-31).reverse().forEach(s=>{const lab=el('label','',lb(s)),i=el('input');lab.htmlFor=i.id='e'+s;i.type='number';i.min=0;i.dataset.d=s;i.value=s in M?M[s]:'';i.placeholder=A[s]||0;l.append(lab,i)});$('#edit').classList.add('show')}
 $('#ecancel').onclick=()=>$('#edit').classList.remove('show');
-$('#esave').onclick=async()=>{const ch=[];$$('#edl input').forEach(i=>{const s=i.dataset.d,v=i.value.trim(),cur=s in M?String(M[s]):'';if(v!==cur)ch.push({day:s,count:v===''?null:parseInt(v,10)})});
-  if(!ch.length){$('#edit').classList.remove('show');return}
-  try{await api('/api/stats','PATCH',{changes:ch},{'x-mt-token':MT});$('#edit').classList.remove('show');toast('Đã lưu số liệu');loadStats()}
+$('#esave').onclick=async()=>{const ch=[];$('#edl input').forEach(i=>{const s=i.dataset.d,v=i.value.trim(),cur=s in M?String(M[s]):'';if(v!==cur)ch.push({day:s,count:v===''?null:parseInt(v,10)})});
+  const av=$('#activeEdit').value.trim(),activeTotal=av===''?null:parseInt(av,10),activeChanged=activeTotal!==MANUAL_ACTIVE;
+  if(!ch.length&&!activeChanged){$('#edit').classList.remove('show');return}
+  try{await api('/api/stats','PATCH',{changes:ch,activeTotal},{'x-mt-token':MT});$('#edit').classList.remove('show');toast('Đã lưu số liệu');loadStats();render()}
   catch(e){toast(e.message,1);if(/mở khóa/.test(e.message)){MT='';$('#edit').classList.remove('show')}}};
 /* đăng nhập */
 async function doLogin(pw,fromPad){try{const j=await api('/api/login','POST',{password:pw});$('#pw').value='';lb4='';ld();$('#lerr').textContent='';
@@ -377,6 +472,6 @@ $('#lpad').onclick=e=>{const c=e.target.dataset.c;if(!c)return;$('#lerr').textCo
 document.addEventListener('keydown',e=>{if($('#login').hidden||$('#lkp').hidden)return;
   if(/^\d$/.test(e.key)){$('#lpad').querySelector('[data-c="'+e.key+'"]').click()}else if(e.key==='Backspace'){$('#lpad').querySelector('[data-c="⌫"]').click()}});
 $('#pw').onkeydown=e=>{if(e.key==='Enter')$('#go').click()};
-$('#out').onclick=()=>{sessionStorage.removeItem('t');T='';MT='';show(false)};
+$('#maskToggle').onclick=()=>{HIDE_KEYS=!HIDE_KEYS;document.body.classList.toggle('capture-mode',HIDE_KEYS);$('#maskToggle').classList.toggle('on',HIDE_KEYS);$('#maskToggle').innerHTML=HIDE_KEYS?'<span>◉</span> Bỏ che':'<span>◉</span> Che key';render()};\n$('#out').onclick=()=>{sessionStorage.removeItem('t');T='';MT='';show(false)};
 api('/api/login').then(j=>{if(j.maintenance)maintenance(true);else show(!!T)}).catch(()=>show(!!T));
 </script></body></html>
