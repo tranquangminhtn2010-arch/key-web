@@ -167,6 +167,90 @@ input::placeholder{color:#777894}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 
+
+/* Wide, desktop-like mobile layout with lightweight motion */
+body{padding:20px clamp(14px,3vw,34px);background:
+ radial-gradient(950px 560px at 90% -10%,rgba(128,84,255,.23),transparent 65%),
+ radial-gradient(700px 500px at 0% 55%,rgba(31,190,210,.10),transparent 68%),
+ linear-gradient(145deg,#080914,#111329 55%,#090a17)}
+main{width:100%;max-width:1240px!important}
+body.mobile main,body.pc main{max-width:1240px!important}
+.card{padding:clamp(16px,2.2vw,24px);margin-bottom:18px;border-radius:18px}
+.sum{gap:14px;margin-bottom:18px}
+.sum div{padding:16px 18px;border-radius:14px}
+.sum b{font-size:clamp(23px,3vw,30px)}
+header{margin-bottom:22px;gap:14px}
+.tabs{gap:12px;margin-bottom:18px}
+.tabs button{min-height:46px;padding:10px 22px}
+.tools{gap:10px 12px;margin-bottom:14px}
+input,select{min-height:44px;padding:10px 13px}
+button{min-height:42px;padding:9px 15px;border-radius:12px}
+.row{gap:10px 14px;padding:16px 10px}
+.sub{gap:8px 14px;min-width:260px}
+.acts{gap:8px}
+.acts button{min-height:38px;padding:6px 12px}
+.bars{height:190px;gap:7px}
+.bar i{will-change:height;transition:height .28s ease}
+.ov{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.box{border-radius:18px;padding:22px}
+#toast{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+/* Prefer transform/opacity compositing over expensive full-screen blur */
+button,.card,.row,.box,#toast{backface-visibility:hidden}
+button{transition:transform .16s ease,opacity .18s ease,box-shadow .2s ease,border-color .2s ease}
+button:active{transform:translate3d(0,1px,0) scale(.985);opacity:.88}
+@media(max-width:700px){
+ body{padding:16px 15px calc(28px + env(safe-area-inset-bottom))}
+ main{max-width:1240px!important}
+ header{margin:3px 2px 20px;gap:12px}
+ h1{font-size:clamp(20px,5vw,25px)}
+ #vm{font-size:12px;min-height:40px;padding:8px 12px}
+ .tabs{display:flex;gap:10px}
+ .tabs button{flex:1;min-height:48px;padding:10px 8px;font-size:14px}
+ .card{padding:17px 16px;margin-bottom:16px;border-radius:17px}
+ .tools{gap:10px}
+ .sum{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+ .sum div{padding:14px 10px;min-width:0}
+ .sum b{font-size:clamp(21px,6vw,27px)}
+ .sum span{font-size:11px;line-height:1.45;display:block}
+ #keys>.tools{display:flex;flex-wrap:wrap;align-items:center}
+ #q{flex:1 1 100%!important;width:100%}
+ #tf{flex:1 1 100%;width:100%}
+ #keys>.tools button{flex:1 1 auto;min-height:44px;padding:8px 11px;font-size:13px}
+ #days,#count{width:calc(50% - 24px)!important;flex:1 1 90px}
+ #note{flex:1 1 100%;min-height:46px}
+ #make{flex:1 1 100%;min-height:48px}
+ .row{display:flex;gap:10px 12px;align-items:center;padding:17px 4px}
+ .no{display:block;width:28px;flex:0 0 28px;font-size:12px}
+ .key{flex:1 1 100%;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+ .sub{display:flex;flex:1 1 100%;min-width:0;gap:10px 12px}
+ .note{flex:1 1 100%;min-width:100%;font-size:13px;min-height:26px}
+ .chip{font-size:12px;padding:4px 10px}
+ .dt{font-size:12px}
+ .acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:8px;margin-top:5px}
+ .acts button{min-height:43px;font-size:13px;padding:8px 7px}
+ .bars{height:178px;gap:5px}
+ .bar{flex-basis:23px;font-size:10px}
+ .range{gap:8px}
+ .range select{flex:1;min-width:0;min-height:43px}
+ .range button{flex:1 1 29%;min-height:42px;font-size:12px;padding:8px 5px}
+ .res{font-size:15px;line-height:1.9}
+ .res b{font-size:22px}
+ .mt{margin-left:auto;min-height:38px}
+ .lk{max-width:440px;margin:8vh auto 0;padding:24px 20px}
+ .lk .pad{max-width:300px}
+ .lk .pad button{font-size:24px}
+ .pad{gap:12px}
+ .ed{grid-template-columns:62px minmax(0,1fr);gap:8px 12px}
+ .ed input{min-height:43px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .card,.sum div,.row{animation:soft-enter .24s ease-out both}
+ @keyframes soft-enter{from{opacity:.72;transform:translate3d(0,7px,0);filter:blur(1.5px)}to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
 </style></head><body class="pc"><main>
 <header id="hd"><h1>&gt; key<i>_</i>manager</h1><div class="sp"></div><button id="vm">Đang xem: máy tính</button><button id="out" hidden>Thoát</button></header>
 <div id="login" class="card lk" hidden><div class="lt"><b>&gt; key<i>_</i>manager</b><br><span class="dt" id="lsub">Nhập mật mã</span></div>
