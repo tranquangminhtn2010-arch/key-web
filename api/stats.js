@@ -43,7 +43,7 @@ module.exports=async(req,res)=>{
     }
     if(req.method==='PATCH'){
       const p=verifyPayload(req.headers['x-mt-token']||'');
-      if(!p||p.scope!=='minh')return res.status(401).json({error:'Vui lòng mở khóa khu vực Minh Tran'});
+      if(!p||p.scope!=='minh')return res.status(401).json({error:'Vui lòng mở khóa khu vực Minh Trần'});
       const body=req.body||{},changes=body.changes;
       if(changes!==undefined&&(!Array.isArray(changes)||changes.length>100))return res.status(400).json({error:'Dữ liệu không hợp lệ'});
       if(changes)for(const c of changes){
